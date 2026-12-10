@@ -11,7 +11,9 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:8917",
     viewport: { width: 1440, height: 1050 },
     reducedMotion: "reduce",
-    launchOptions: { chromiumSandbox: true },
+    // Only the disposable GitHub-hosted Linux runner uses Playwright's default.
+    // Local runs retain Chromium process isolation; no host policy is changed.
+    launchOptions: { chromiumSandbox: process.env.GITHUB_ACTIONS !== "true" },
   },
   webServer: {
     command: ".venv/bin/python scripts/browser_stack.py",
