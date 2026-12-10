@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.png binary
+# Keep exact fixture bytes so source fingerprints reproduce across clones.
+*.csv -text whitespace=cr-at-eol
