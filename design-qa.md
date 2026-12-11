@@ -29,3 +29,7 @@ The independent public worksheet uses current real captures and a clearly labell
 ## Boundary
 
 Offline compute exports, without account credentials, live Snowflake execution or qualified billing/customer data. Currency and recovery values are supplied assumptions; no verified savings, invoices or annual forecast. Original self-initiated portfolio work with synthetic examples.
+
+## CI follow-up
+
+The first 1.2 CI run passed 13/14 browser scenarios, including actual four-file import/persistence and all three downloaded report formats. It caught an exact label lookup for the warehouse filter whose wrapping label also contained option text. The real select now has the explicit Warehouse accessible name; the selected warehouse, 24-row evidence and source-reference assertions are retained. The complete rerun remains required before release.

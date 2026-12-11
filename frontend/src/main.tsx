@@ -667,6 +667,7 @@ function App() {
                     <label>
                       Warehouse
                       <select
+                        aria-label="Warehouse"
                         value={evidenceWarehouse}
                         onChange={(e) => setEvidenceWarehouse(e.target.value)}
                       >
