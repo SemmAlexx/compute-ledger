@@ -15,3 +15,7 @@ No Snowflake libraries, proprietary implementation source, commercial standards 
 All example records and application screenshots were created for this repository. No generated client testimonials, real customer identities, achieved savings, certification claims or invented work history are used.
 
 The generated visual in `docs/design/selected-concept.png` is a labelled design reference. Paired comparisons include that reference beside actual browser captures. Public product screens are actual synthetic application captures. System font stacks are referenced without bundling font files. The 1.2 redesign adds no dependency or third-party binary.
+
+## Current 1.2 presentation
+
+Current product screenshots are actual captures of original synthetic local workflows. Generated images under docs/design are labelled visual targets and are not product screenshots or browser evidence. System fonts are not redistributed. Locked dependency versions remain unchanged relative to the previous main release. Original dependency licenses and notices remain applicable.

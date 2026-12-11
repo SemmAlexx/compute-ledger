@@ -1,5 +1,10 @@
 # Compute Ledger
 
+**Current release: [Compute Ledger 1.2.0](https://github.com/SemmAlexx/compute-ledger/releases/tag/v1.2.0).** Accounting worksheet: observed-credit reconciliation, actual source records and explicitly hypothetical scenarios. [Current product captures](https://semmalexx.github.io/compute-ledger/) · [Design checks](design-qa.md) · [Name and compatibility](docs/NAME_CHANGE.md).
+
+The full application runs locally. Public pages contain actual captures and a clearly labelled historical 1.0 recording. Offline warehouse-compute exports only; no live Snowflake account or billing/customer dataset has been qualified. Hypothetical currency/recovery values are assumptions, not verified savings or invoices.
+
+
 **Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/compute-ledger/) · [Download release](https://github.com/SemmAlexx/compute-ledger/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.

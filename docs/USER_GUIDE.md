@@ -44,3 +44,9 @@ This is an original self-initiated product developed with AI assistance. Public 
 [26 Python checks and 14 Chromium workflows](VERIFICATION.md) are described with their actual conditions and limits. The public release walkthrough presents actual captures and a real local recording. It is separate from the locally installed application.
 
 Read [release scope](RELEASE_SCOPE.md), [architecture](ARCHITECTURE.md), the root README and SECURITY.md before adapting the product to other environments. Application code and original synthetic examples use MIT; third-party packages keep their upstream licenses and notices.
+
+## Current 1.2 release
+
+**Compute Ledger 1.2.0** uses a distinct working interface: Accounting worksheet: observed-credit reconciliation, actual source records and explicitly hypothetical scenarios. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/compute-ledger/actions/runs/48823439186) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+26 domain/contract checks and 14 browser scenarios passed on the implementation commit. Offline warehouse-compute exports only; no live Snowflake account or billing/customer dataset has been qualified. Hypothetical currency/recovery values are assumptions, not verified savings or invoices.

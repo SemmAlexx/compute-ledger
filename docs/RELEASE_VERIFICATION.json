@@ -1,45 +1,26 @@
 {
-  "release": "1.0.0",
+  "release": "1.2.0",
   "checked": "2026-12-11",
-  "platform": "macOS Apple Silicon",
-  "scope": "Original complete local workflow; public site is a recorded product walkthrough, not a hosted backend.",
-  "lockedInstallAndProductionBuild": true,
-  "prerequisiteCheck": true,
-  "checks": [
-    {
-      "check": "backend",
-      "exitCode": 0,
-      "summary": [
-        "26 passed, 1 warning in 0.29s"
-      ]
-    },
-    {
-      "check": "python-dependencies",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "browser",
-      "exitCode": 0,
-      "summary": [
-        "14 passed (4.1s)"
-      ]
-    },
-    {
-      "check": "npm-audit",
-      "exitCode": 0,
-      "summary": []
-    },
-    {
-      "check": "showcase-build",
-      "exitCode": 0,
-      "summary": []
-    }
-  ],
-  "thirdPartyDependencyLocksUnchanged": [
-    "frontend/package-lock.json",
-    "requirements.lock"
-  ],
-  "originalSyntheticPublicExamples": true,
-  "modelEvaluationRetained": null
+  "product": "Compute Ledger",
+  "previousName": "CreditLens",
+  "repositorySlug": "compute-ledger",
+  "concept": "Accounting worksheet: observed-credit reconciliation, actual source records and explicitly hypothetical scenarios",
+  "implementationCommit": "3d115f68ebc5f8af1789a4dcc8c588e5c9640480",
+  "implementationCiRun": "https://github.com/SemmAlexx/creditlens/actions/runs/48823439186",
+  "ciConclusion": "success",
+  "domainOrContractChecksPassed": 26,
+  "browserScenariosPassed": 14,
+  "additionalNativeIntegrationChecksPassed": 0,
+  "nativeProductionBuildPassed": true,
+  "nativeInAppBrowserFlowsPassed": true,
+  "designQa": "passed",
+  "pairedVisualEvidence": "../design-qa.md",
+  "dependencyChangesComparedWithPreviousMain": [],
+  "privateStateExcluded": true,
+  "originalSyntheticExamples": true,
+  "publicCaptures": "Current 1.2 application; real retained state",
+  "video": "Historical 1.0 recording, explicitly labelled with previous interface/name",
+  "previousReleaseRecord": "evidence/release-1.0.0-verification.json",
+  "scope": "Offline warehouse-compute exports only; no live Snowflake account or billing/customer dataset has been qualified. Hypothetical currency/recovery values are assumptions, not verified savings or invoices.",
+  "finalPublicationGate": "Exact final source CI, source/history secret scan, license/privacy/large-file review, source/archive equality, release download hashes and every live public file are required before completion."
 }

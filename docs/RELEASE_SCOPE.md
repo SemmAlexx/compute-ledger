@@ -26,3 +26,9 @@ The verification record documents 26 Python checks and 14 Chromium workflows. Re
 Offline warehouse-compute exports only; no live Snowflake account or billing/customer dataset has been qualified. Hypothetical currency/recovery values are assumptions, not verified savings or invoices.
 
 Original self-initiated portfolio work developed with AI assistance. All public example data is synthetic; customer contracts, revenue and external deployment are not fabricated.
+
+## Current 1.2 release
+
+**Compute Ledger 1.2.0** uses a distinct working interface: Accounting worksheet: observed-credit reconciliation, actual source records and explicitly hypothetical scenarios. Current captures come from the actual local application. [Paired design QA](../design-qa.md) and [implementation CI](https://github.com/SemmAlexx/compute-ledger/actions/runs/48823439186) record the observations; the original verification below remains historical evidence. The retained 1.0 video shows the earlier name/interface.
+
+26 domain/contract checks and 14 browser scenarios passed on the implementation commit. Offline warehouse-compute exports only; no live Snowflake account or billing/customer dataset has been qualified. Hypothetical currency/recovery values are assumptions, not verified savings or invoices.
