@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{SUMMARY}}" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Compute Ledger · Warehouse compute, reconciled</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="#top">Compute Ledger</a
+      ><span>OFFLINE ACCOUNTING WORKSHEET / {{VERSION}}</span>
+      <nav aria-label="Page">
+        <a href="#worksheet">Worksheet</a><a href="#sources">Source evidence</a
+        ><a href="#run">Run locally</a><a href="{{REPO}}">Source</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="cover">
+        <div class="cover-title">
+          <p class="eyebrow">WAREHOUSE COMPUTE / EXPORTED METADATA</p>
+          <h1>Warehouse credits,<br />reconciled.</h1>
+          <p>
+            Inspect a bounded export, separate settled attribution and idle
+            compute, and retain the unknown amounts. No account credentials or
+            cloud changes.
+          </p>
+          <a class="button" href="{{RELEASE}}">Download {{VERSION}}</a>
+        </div>
+        <div class="sample">
+          <p class="eyebrow">CONTROLLED SYNTHETIC EXAMPLE</p>
+          <p>Northstar analytics / Dec 1 – Dec 2 UTC</p>
+          <div class="equation">
+            <span><b>360</b> observed</span><i>=</i
+            ><span><b>164</b> attributed</span><i>+</i
+            ><span><b>116</b> idle</span><i>+</i><span><b>80</b> unknown</span>
+          </div>
+          <p class="caption">
+            Credits, not currency / 96 exported warehouse-hours / 4 warehouses
+          </p>
+        </div>
+      </section>
+      <figure class="worksheet" id="worksheet">
+        <img
+          src="{{SCREEN_0}}"
+          alt="Actual Compute Ledger worksheet reconciling 360 synthetic compute credits into 164 attributed, 116 idle and 80 unknown"
+          width="1487"
+        />
+        <figcaption>
+          Actual local application / synthetic exported metadata / current
+          {{VERSION}} interface
+        </figcaption>
+      </figure>
+      <section class="accounting">
+        <div>
+          <p class="eyebrow">THE ACCOUNTING</p>
+          <h2>Every observed credit<br />has a place.</h2>
+          <p>
+            The settled idle split uses the same non-null metering hour. Recent
+            or null attribution stays unknown. Query attribution is ranked
+            separately, rather than subtracted from unrelated hourly totals.
+          </p>
+          <p class="note">
+            A hypothetical recovery control changes only the scenario. It does
+            not alter the observed report, establish savings or produce an
+            invoice.
+          </p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>
+              Verified synthetic worksheet / credits
+            </caption>
+            <thead>
+              <tr>
+                <th>Warehouse</th>
+                <th>Observed</th>
+                <th>Attributed</th>
+                <th>Idle</th>
+                <th>Unknown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ETL_WH</td>
+                <td>144</td>
+                <td>120</td>
+                <td>24</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>BI_WH</td>
+                <td>96</td>
+                <td>24</td>
+                <td>72</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>ADAPTIVE_WH</td>
+                <td>72</td>
+                <td>0</td>
+                <td>0</td>
+                <td>72</td>
+              </tr>
+              <tr>
+                <td>DEV_WH</td>
+                <td>48</td>
+                <td>20</td>
+                <td>20</td>
+                <td>8</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>Total</th>
+                <td>360</td>
+                <td>164</td>
+                <td>116</td>
+                <td>80</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+      <section id="sources" class="sources">
+        <div class="section-line">
+          <p class="eyebrow">THE SOURCE TRAIL</p>
+          <h2>Inspect the records<br />behind the conversation.</h2>
+        </div>
+        <div class="source-pair">
+          <figure>
+            <img
+              src="{{SCREEN_1}}"
+              alt="Actual query-attribution table with synthetic query IDs, tags, credits and CSV record references"
+              loading="lazy"
+            />
+            <figcaption>
+              Query attribution / actual grouped and ranked export records
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="{{SCREEN_2}}"
+              alt="Actual interpretation rules, source file fingerprints, data notes and current policy snapshot"
+              loading="lazy"
+            />
+            <figcaption>
+              Method / actual file fingerprints and interpretation boundaries
+            </figcaption>
+          </figure>
+        </div>
+        <p class="source-note">
+          The native walkthrough opened a BI_WH review candidate and showed its
+          24 metering records. A query filter selected the actual
+          <code>synthetic-202-03</code> record. The partial example retained 144
+          unknown credits and withheld 24 recent metering records from the idle
+          claim.
+        </p>
+      </section>
+      <section class="portable">
+        <p class="eyebrow">PERSIST / REOPEN / EXPORT</p>
+        <h2>A portable report<br />with its caveats attached.</h2>
+        <div class="portable-grid">
+          <p>
+            Reports persist in a private local SQLite workspace. Reopen a saved
+            report, inspect its method and download standalone HTML, normalized
+            JSON or warehouse CSV.
+          </p>
+          <p>
+            The inspected exports contained real report bytes: the JSON retained
+            360 observed / 164 attributed / 116 idle / 80 unknown, the HTML
+            included the bundle fingerprint, and the CSV contained four
+            warehouse rows.
+          </p>
+          <a href="{{REPO}}/blob/main/docs/VERIFICATION.md"
+            >Inspect verification evidence</a
+          >
+        </div>
+        <details>
+          <summary>Inspect the mobile worksheet</summary>
+          <img
+            class="phone"
+            src="{{SCREEN_3}}"
+            alt="Actual Compute Ledger mobile worksheet with the complete reconciliation shown vertically"
+            loading="lazy"
+          />
+        </details>
+      </section>
+      <section class="run" id="run">
+        <div>
+          <p class="eyebrow">REPRODUCE THE WORKSHEET</p>
+          <h2>Run the full workbench.</h2>
+          <p>
+            Node.js 26.7+, npm 11+ and Python 3.13. Use the original locked
+            Python and frontend dependencies.
+          </p>
+          <p class="stack">{{STACK}}</p>
+        </div>
+        <article>
+          <pre><code id="install-command">node scripts/product.mjs check
+node scripts/product.mjs install
+node scripts/product.mjs start</code></pre>
+          <button id="copy-command" type="button">Copy commands</button>
+          <p id="copy-status" role="status"></p>
+          <p>
+            Open <code>{{LOCAL_URL}}</code>. This public page presents real
+            local captures; it does not host the analysis backend.
+          </p>
+          <a href="{{REPO}}/blob/main/docs/USER_GUIDE.md"
+            >User guide and persistence</a
+          >
+        </article>
+      </section>
+      <details class="archive">
+        <summary>
+          Historical CreditLens 1.0 recording · previous name and interface
+        </summary>
+        <p>
+          The original working analysis flow is recorded here. Current
+          {{VERSION}} captures appear above.
+        </p>
+        <video
+          controls
+          preload="none"
+          aria-label="Historical CreditLens 1.0 workbench recording"
+        >
+          <source src="{{VIDEO}}" type="video/webm" />
+        </video>
+      </details>
+      <section class="scope">
+        <h2>The report boundary.</h2>
+        <div>
+          <p>{{BOUNDARY}}</p>
+          <p>
+            Original self-initiated portfolio product developed with AI
+            assistance. All public exports and identities are synthetic. No paid
+            client work, observed customer savings, provider certification or
+            independent security audit is claimed.
+          </p>
+        </div>
+      </section>
+      <footer>
+        <span>Compute Ledger / {{VERSION}} / MIT</span
+        ><a href="{{REPO}}/actions">Automated checks</a
+        ><a href="{{REPO}}/blob/main/docs/NAME_CHANGE.md"
+          >Previously CreditLens</a
+        ><a href="{{REPO}}/blob/main/docs/THIRD_PARTY.md">Dependency notices</a>
+      </footer>
+    </main>
+  </body>
+</html>

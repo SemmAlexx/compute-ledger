@@ -26,9 +26,7 @@ test("empty workspace and synthetic accounting reconcile", async ({
   for (const r of await (await request.get("/api/reports")).json())
     await request.delete("/api/reports/" + r.id);
   await page.goto("/");
-  await expect(
-    page.getByText("From metadata to a defensible conversation."),
-  ).toBeVisible();
+  await expect(page.getByText("Start with exported metadata.")).toBeVisible();
   await page.getByRole("button", { name: "Explore synthetic example" }).click();
   await expect(
     page.getByText("164 attributed + 116 idle + 80 unknown = 360 credits"),
@@ -62,11 +60,13 @@ test("query grouping and text filtering work", async ({ page }) => {
 test("review candidate opens matching warehouse evidence", async ({ page }) => {
   await demo(page);
   await page
-    .locator("article")
+    .locator(".findings tbody tr")
     .filter({ hasText: "Investigate idle compute · BI_WH" })
     .getByRole("button")
     .click();
-  await expect(page.getByRole("combobox")).toHaveValue("101");
+  await expect(page.getByLabel("Warehouse", { exact: true })).toHaveValue(
+    "101",
+  );
   await expect(page.locator("tbody tr")).toHaveCount(24);
   await expect(page.locator("tbody tr").first()).toContainText(
     "metering.csv#2",
@@ -92,20 +92,18 @@ test("real file selection imports the documented four-file export", async ({
     readFileSync(root + "examples/baseline/manifest.json", "utf8"),
   );
   manifest.label = "Browser-imported evidence";
-  await page
-    .getByLabel("Export files")
-    .setInputFiles([
-      {
-        name: "manifest.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(JSON.stringify(manifest)),
-      },
-      ...["metering.csv", "queries.csv", "policies.csv"].map((name) => ({
-        name,
-        mimeType: "text/csv",
-        buffer: readFileSync(root + "examples/baseline/" + name),
-      })),
-    ]);
+  await page.getByLabel("Export files").setInputFiles([
+    {
+      name: "manifest.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(manifest)),
+    },
+    ...["metering.csv", "queries.csv", "policies.csv"].map((name) => ({
+      name,
+      mimeType: "text/csv",
+      buffer: readFileSync(root + "examples/baseline/" + name),
+    })),
+  ]);
   await page.getByRole("button", { name: "Analyze selected files" }).click();
   await expect(page.locator(".reportbar")).toContainText(
     "Browser-imported evidence",
@@ -121,13 +119,11 @@ test("invalid import gives actionable error and preserves previous report", asyn
 }) => {
   await demo(page);
   await page.getByRole("button", { name: "Import exports" }).click();
-  await page
-    .getByLabel("Export files")
-    .setInputFiles({
-      name: "manifest.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{}"),
-    });
+  await page.getByLabel("Export files").setInputFiles({
+    name: "manifest.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{}"),
+  });
   await page.getByRole("button", { name: "Analyze selected files" }).click();
   await expect(page.getByRole("alert")).toContainText(
     "Select manifest.json, metering.csv",
@@ -143,9 +139,9 @@ test("downloads are actual portable HTML, JSON and safe CSV", async ({
   for (const ext of ["HTML", "JSON", "CSV"]) {
     const [download] = await Promise.all([
       page.waitForEvent("download"),
-      page.getByRole("link", { name: ext + " ↗", exact: true }).click(),
+      page.getByRole("link", { name: ext, exact: true }).click(),
     ]);
-    expect(download.suggestedFilename()).toContain("creditlens");
+    expect(download.suggestedFilename()).toContain("compute-ledger");
     const stream = await download.createReadStream();
     let content = "";
     for await (const chunk of stream!) content += chunk.toString();
@@ -170,9 +166,7 @@ test("partial export withholds recent hours and deletion removes history", async
   await page
     .getByRole("button", { name: "Confirm delete", exact: true })
     .click();
-  await expect(
-    page.getByText("From metadata to a defensible conversation."),
-  ).toBeVisible();
+  await expect(page.getByText("Start with exported metadata.")).toBeVisible();
   await expect(
     page.getByRole("button", { name: /Partial telemetry/ }),
   ).toHaveCount(0);

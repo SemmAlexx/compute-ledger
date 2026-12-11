@@ -1,6 +1,6 @@
 # Dependency and source notices
 
-The original CreditLens Python, React/TypeScript, CSS, SQL recipe, tests, synthetic fixtures, screenshots and documentation are licensed under the repository MIT license. No private project source or client data was reused. Existing original portfolio tooling supplied configuration patterns only.
+The original Compute Ledger Python, React/TypeScript, CSS, SQL recipe, tests, synthetic fixtures, screenshots and documentation are licensed under the repository MIT license. No private project source or client data was reused. Existing original portfolio tooling supplied configuration patterns only.
 
 Dependencies are fetched during installation and are not vendored. Their licenses remain separate from this repository's MIT grant. The package versions and declared licenses inspected locally are recorded in `python-dependencies.json` and `frontend-dependencies.json`; the latter includes optional platform packages in the npm lockfile.
 
@@ -13,3 +13,5 @@ Dependencies are fetched during installation and are not vendored. Their license
 No Snowflake libraries, proprietary implementation source, commercial standards documents, logos, UI screenshots or sample account data are redistributed. The independently written SQL recipe and field meanings were reviewed against the linked official documentation; the recipe has not been executed on a Snowflake account. Snowflake names are descriptive trademarks and do not imply endorsement.
 
 All example records and application screenshots were created for this repository. No generated client testimonials, real customer identities, achieved savings, certification claims or invented work history are used.
+
+The generated visual in `docs/design/selected-concept.png` is a labelled design reference. Paired comparisons include that reference beside actual browser captures. Public product screens are actual synthetic application captures. System font stacks are referenced without bundling font files. The 1.2 redesign adds no dependency or third-party binary.

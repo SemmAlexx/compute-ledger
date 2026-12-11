@@ -16,7 +16,7 @@ MAX_BODY = 6_000_000
 
 
 def create_app(data_dir=None, serve_frontend=True):
-    app = FastAPI(title="CreditLens", docs_url=None, redoc_url=None)
+    app = FastAPI(title="Compute Ledger", version="1.2.0", docs_url=None, redoc_url=None)
     store = Store(data_dir or ROOT / ".creditlens")
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
@@ -99,7 +99,7 @@ def create_app(data_dir=None, serve_frontend=True):
         return JSONResponse(
             get_report(report_id),
             headers={
-                "Content-Disposition": 'attachment; filename="creditlens-report.json"'
+                "Content-Disposition": 'attachment; filename="compute-ledger-report.json"'
             },
         )
 
@@ -109,7 +109,7 @@ def create_app(data_dir=None, serve_frontend=True):
             html_report(get_report(report_id)),
             media_type="text/html",
             headers={
-                "Content-Disposition": 'attachment; filename="creditlens-report.html"'
+                "Content-Disposition": 'attachment; filename="compute-ledger-report.html"'
             },
         )
 
@@ -119,7 +119,7 @@ def create_app(data_dir=None, serve_frontend=True):
             warehouse_csv(get_report(report_id)),
             media_type="text/csv",
             headers={
-                "Content-Disposition": 'attachment; filename="creditlens-warehouses.csv"'
+                "Content-Disposition": 'attachment; filename="compute-ledger-warehouses.csv"'
             },
         )
 

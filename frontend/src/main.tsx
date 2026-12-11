@@ -211,104 +211,31 @@ function App() {
     ) ?? [];
   return (
     <div className="app">
-      <aside className="sidebar">
-        <a className="brand" href="/" aria-label="CreditLens home">
-          <span className="brandmark">◈</span> CreditLens
-          <span className="brand-dot" />
+      <div className="ledger-masthead">
+        <a className="brand" href="/" aria-label="Compute Ledger home">
+          Compute Ledger
         </a>
-        <div className="workspace">
-          <span className="avatar">N</span>
-          <div>
-            Local workspace<small>Compute intelligence</small>
-          </div>
-          <span className="local-dot" />
-        </div>
-        <div className="nav-label">WORKBENCH</div>
         <nav aria-label="Workbench">
           {(["Overview", "Query costs", "Evidence", "Method"] as View[]).map(
-            (label, i) => (
+            (v) => (
               <button
-                key={label}
-                aria-label={label}
-                className={view === label ? "active" : ""}
-                onClick={() => setView(label)}
+                key={v}
+                aria-label={v}
+                aria-pressed={view === v}
+                className={view === v ? "active" : ""}
+                onClick={() => setView(v)}
               >
-                <span aria-hidden="true">{["◫", "↗", "▤", "⊙"][i]}</span>
-                {label}
-                {label === "Evidence" && report && (
-                  <small>{report.totals.metered_hours}</small>
-                )}
+                {v}
               </button>
             ),
           )}
         </nav>
-        <div className="nav-label history-label">
-          SAVED REPORTS <span>{reports.length}</span>
-        </div>
-        <div className="history">
-          {reports.map((r) => (
-            <button
-              className={report?.id === r.id ? "selected" : ""}
-              key={r.id}
-              onClick={() => select(r.id)}
-              disabled={busy}
-            >
-              <span>{r.label.replace("Synthetic · ", "")}</span>
-              <small>
-                {day(r.window.start)} · {n(r.totals.compute)} credits
-              </small>
-            </button>
-          ))}
-          {!reports.length && <p>Your imports stay on this device.</p>}
-        </div>
-        <div className="sidebar-foot">
-          <span className="local-dot" /> Offline analysis
-          <small>No credentials. No cloud changes.</small>
-          <a
-            href="https://github.com/SemmAlexx/creditlens"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Source & documentation ↗
-          </a>
-        </div>
-      </aside>
+        <button className="primary" onClick={() => setImporting(true)}>
+          Import exports
+        </button>
+      </div>
       <main>
-        <header className="topbar">
-          <span>
-            Workspace <b>/</b> {view}
-          </span>
-          <span className="pill">
-            <i /> Export-only mode
-          </span>
-        </header>
         <div className="content">
-          <div className="page-title">
-            <div>
-              <p className="eyebrow">SNOWFLAKE / FINOPS</p>
-              <h1>
-                {view === "Overview"
-                  ? "Make every credit visible."
-                  : view === "Query costs"
-                    ? "Follow the expensive work."
-                    : view === "Evidence"
-                      ? "Inspect the source records."
-                      : "Know what the numbers mean."}
-              </h1>
-              <p className="subtitle">
-                {view === "Overview"
-                  ? "Separate observed compute from assumptions. Start with the evidence."
-                  : view === "Query costs"
-                    ? "Rank settled query attribution without reallocating idle warehouse spend."
-                    : view === "Evidence"
-                      ? "Every metering observation retains its export record and file fingerprint."
-                      : "A narrow, reproducible analysis with explicit boundaries."}
-              </p>
-            </div>
-            <button className="primary" onClick={() => setImporting(true)}>
-              ＋ Import exports
-            </button>
-          </div>
           {error && (
             <div role="alert" className="error">
               <strong>Import or request failed</strong>
@@ -330,7 +257,7 @@ function App() {
                   aria-label="Close import"
                   onClick={() => setImporting(false)}
                 >
-                  ×
+                  Close
                 </button>
               </div>
               <input
@@ -356,9 +283,8 @@ function App() {
           )}
           {!report ? (
             <section className="empty">
-              <div className="empty-icon">◈</div>
               <p className="eyebrow">A CLEARER COMPUTE REVIEW</p>
-              <h2>From metadata to a defensible conversation.</h2>
+              <h1>Start with exported metadata.</h1>
               <p>
                 Inspect warehouse credits, surface review candidates, and carry
                 the evidence into a client discussion.
@@ -373,6 +299,23 @@ function App() {
               <p className="muted">
                 96 warehouse hours · 4 warehouses · No account connection
               </p>
+              {reports.length > 0 && (
+                <section className="saved-reports" aria-label="Saved reports">
+                  <h2>Saved reports</h2>
+                  {reports.map((r) => (
+                    <button
+                      key={r.id}
+                      disabled={busy}
+                      onClick={() => select(r.id)}
+                    >
+                      <strong>{r.label.replace("Synthetic · ", "")}</strong>
+                      <span>
+                        {day(r.window.start)} · {n(r.totals.compute)} credits
+                      </span>
+                    </button>
+                  ))}
+                </section>
+              )}
             </section>
           ) : (
             <>
@@ -383,11 +326,26 @@ function App() {
                       ? "SYNTHETIC EXAMPLE"
                       : "IMPORTED REPORT"}
                   </span>
-                  <strong>{report.label.replace("Synthetic · ", "")}</strong>
+                  <h1>{report.label.replace("Synthetic · ", "")}</h1>
                   <span>
                     {day(report.window.start)} — {day(report.window.end)} · UTC
                   </span>
                 </div>
+                <label className="report-picker">
+                  <span className="sr-only">Saved reports</span>
+                  <select
+                    aria-label="Saved reports"
+                    value={report.id}
+                    disabled={busy}
+                    onChange={(e) => select(e.target.value)}
+                  >
+                    {reports.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.label.replace("Synthetic · ", "")}
+                      </option>
+                    ))}
+                  </select>
+                </label>
                 <div className="export-links" aria-label="Export report">
                   {["html", "json", "csv"].map((ext) => (
                     <a
@@ -395,71 +353,60 @@ function App() {
                       href={"/api/reports/" + report.id + "." + ext}
                       download
                     >
-                      {ext.toUpperCase()} ↗
+                      {ext.toUpperCase()}
                     </a>
                   ))}
                 </div>
               </div>
               {view === "Overview" && (
                 <>
-                  <div className="metrics">
-                    <Metric
-                      label="Observed compute"
-                      value={n(report.totals.compute)}
-                      unit="credits"
-                      note={`${report.totals.metered_hours} exported warehouse hours`}
-                    />
-                    <Metric
-                      label="Settled idle"
-                      value={n(report.totals.idle)}
-                      unit="credits"
-                      note="A review opportunity, not promised savings"
-                    />
-                    <Metric
-                      label="Unknown split"
-                      value={n(report.totals.unknown)}
-                      unit="credits"
-                      note="Null or recent attribution stays unknown"
-                    />
-                    <Metric
-                      label="Modeled compute value"
-                      value={
-                        report.totals.modeled_compute_cost === null
-                          ? "—"
-                          : n(report.totals.modeled_compute_cost)
-                      }
-                      unit={report.price.currency}
-                      note={
-                        report.price.per_credit === null
-                          ? "No credit price supplied"
-                          : `${report.price.per_credit} / credit · user assumption`
-                      }
-                    />
-                  </div>
+                  <section
+                    className="credit-equation"
+                    aria-label="Credit reconciliation"
+                  >
+                    <div>
+                      <span>Total observed</span>
+                      <p>
+                        <strong>{n(report.totals.compute)}</strong> credits
+                      </p>
+                    </div>
+                    <b aria-hidden="true">=</b>
+                    <div>
+                      <span>Attributed</span>
+                      <p>
+                        <strong>{n(report.totals.attributed)}</strong> credits
+                      </p>
+                    </div>
+                    <b aria-hidden="true">+</b>
+                    <div>
+                      <span>Settled idle</span>
+                      <p>
+                        <strong>{n(report.totals.idle)}</strong> credits
+                      </p>
+                    </div>
+                    <b aria-hidden="true">+</b>
+                    <div>
+                      <span>Unknown</span>
+                      <p>
+                        <strong>{n(report.totals.unknown)}</strong> credits
+                      </p>
+                    </div>
+                  </section>
                   <div className="overview-grid">
                     <section className="panel distribution">
                       <div className="section-head">
                         <div>
-                          <h2>Where the credits went</h2>
+                          <h2>Warehouse ledger</h2>
                           <p>Observed compute, split by evidence status</p>
                         </div>
                         <span className="tiny-label">
-                          {report.totals.warehouses} WAREHOUSES
+                          {report.totals.warehouses} warehouses
                         </span>
                       </div>
                       <div className="legend">
-                        <span>
-                          <i className="attributed" />
-                          Query execution
-                        </span>
-                        <span>
-                          <i className="idle" />
-                          Settled idle
-                        </span>
-                        <span>
-                          <i className="unknown" />
-                          Unknown
-                        </span>
+                        <span>Execution (attributed)</span>
+                        <span>Settled idle</span>
+                        <span>Unknown</span>
                       </div>
                       <div
                         className="warehouse-chart"
@@ -468,32 +415,42 @@ function App() {
                       >
                         {report.warehouses.map((w) => (
                           <div className="chart-row" key={w.id}>
-                            <div>
+                            <div className="warehouse-label">
                               <strong>{w.name}</strong>
-                              <small>{n(w.compute)} cr</small>
+                              <small>
+                                {Number(w.unknown) === Number(w.compute)
+                                  ? "Unknown"
+                                  : `${n(w.attributed)} execution · ${n(w.idle)} idle${Number(w.unknown) > 0 ? " · " + n(w.unknown) + " unknown" : ""}`}
+                              </small>
                             </div>
                             <div className="track">
                               {(["attributed", "idle", "unknown"] as const).map(
-                                (k) => (
-                                  <span
-                                    key={k}
-                                    className={k}
-                                    style={{
-                                      width: `${(Number(w[k]) / Math.max(...report.warehouses.map((v) => Number(v.compute)), 1)) * 100}%`,
-                                    }}
-                                    title={`${k}: ${w[k]} credits`}
-                                  />
-                                ),
+                                (k) =>
+                                  Number(w[k]) > 0 && (
+                                    <span
+                                      key={k}
+                                      className={k}
+                                      style={{
+                                        width: `${(Number(w[k]) / Math.max(...report.warehouses.map((v) => Number(v.compute)), 1)) * 100}%`,
+                                      }}
+                                      title={`${k}: ${w[k]} credits`}
+                                    >
+                                      {n(w[k])}
+                                      <em> cr</em>
+                                    </span>
+                                  ),
                               )}
                             </div>
-                            <small>
-                              {w.known_hours}/{w.hours} settled
-                            </small>
+                            <div className="warehouse-total">
+                              <strong>{n(w.compute)}</strong> credits
+                              <small>
+                                {w.known_hours}/{w.hours} settled
+                              </small>
+                            </div>
                           </div>
                         ))}
                       </div>
                       <div className="reconciliation">
-                        <span className="check">✓</span>
                         <div>
                           <strong>All observed compute is accounted for</strong>
                           <p>
@@ -506,7 +463,7 @@ function App() {
                       </div>
                     </section>
                     <section className="scenario">
-                      <p className="eyebrow">WHAT IF / USER ASSUMPTION</p>
+                      <p className="eyebrow">WORKBENCH / USER ASSUMPTION</p>
                       <h2>
                         Test an opportunity.
                         <br /> Keep the caveat.
@@ -531,6 +488,22 @@ function App() {
                           ? "Add a price in the import manifest to model a currency value."
                           : `${n(hypothetical * Number(report.price.per_credit))} ${report.price.currency} at the supplied rate`}
                       </p>
+                      <p className="model-note">
+                        {report.price.per_credit === null ? (
+                          "No credit price was supplied."
+                        ) : (
+                          <>
+                            Supplied rate: {n(report.price.per_credit, 6)}{" "}
+                            {report.price.currency} / credit. Modeled total
+                            compute:{" "}
+                            <strong>
+                              {n(report.totals.modeled_compute_cost)}{" "}
+                              {report.price.currency}
+                            </strong>
+                            .
+                          </>
+                        )}
+                      </p>
                       <small>
                         For this observed window only. This scenario is not
                         measured savings, an invoice, or an annual forecast.
@@ -549,45 +522,52 @@ function App() {
                         {report.findings.length} candidates
                       </span>
                     </div>
-                    <div className="findings">
-                      {report.findings.map((f, i) => (
-                        <article key={i}>
-                          <span className={"finding-icon " + f.kind}>
-                            {f.kind === "idle" ? "↗" : "◷"}
-                          </span>
-                          <div>
-                            <span className="tiny-label">
-                              {f.kind === "idle"
-                                ? "OBSERVED PATTERN"
-                                : "CURRENT SNAPSHOT"}
-                            </span>
-                            <h3>{f.title}</h3>
-                            <p>{f.detail}</p>
-                            <button
-                              className="text-button"
-                              onClick={() => {
-                                setEvidenceWarehouse(f.warehouse_id);
-                                setView(
-                                  f.kind === "idle" ? "Evidence" : "Method",
-                                );
-                              }}
-                            >
-                              Review {f.refs.length} source{" "}
-                              {f.refs.length === 1 ? "record" : "records"} →
-                            </button>
-                          </div>
-                          {f.credits && (
-                            <strong className="finding-value">
-                              {n(f.credits)}
-                              <small>idle credits</small>
-                            </strong>
-                          )}
-                        </article>
-                      ))}
+                    <div className="table-scroll findings">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Type</th>
+                            <th>Item</th>
+                            <th>Detail</th>
+                            <th>Credits</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {report.findings.map((f, i) => (
+                            <tr key={i}>
+                              <td>
+                                <span className="finding-type">
+                                  {f.kind === "idle"
+                                    ? "Observed pattern"
+                                    : "Current snapshot"}
+                                </span>
+                              </td>
+                              <td>
+                                <strong>{f.title}</strong>
+                              </td>
+                              <td>
+                                <p>{f.detail}</p>
+                                <button
+                                  className="text-button"
+                                  onClick={() => {
+                                    setEvidenceWarehouse(f.warehouse_id);
+                                    setView(
+                                      f.kind === "idle" ? "Evidence" : "Method",
+                                    );
+                                  }}
+                                >
+                                  Review {f.refs.length} source{" "}
+                                  {f.refs.length === 1 ? "record" : "records"}
+                                </button>
+                              </td>
+                              <td>{f.credits ? n(f.credits) : "—"}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   </section>
                   <section className="scope-note">
-                    <span>ⓘ</span>
                     <div>
                       <strong>Coverage is part of the result.</strong>
                       <p>
@@ -600,7 +580,7 @@ function App() {
                       className="text-button"
                       onClick={() => setView("Method")}
                     >
-                      Read the method →
+                      Read the method
                     </button>
                   </section>
                 </>
@@ -863,7 +843,7 @@ function App() {
               )}
               <footer>
                 <span>
-                  CreditLens <b>·</b> Evidence before optimization
+                  Compute Ledger <b>·</b> Evidence before optimization
                 </span>
                 <div>
                   {confirmDelete ? (
@@ -904,27 +884,6 @@ function App() {
         </div>
       </main>
     </div>
-  );
-}
-function Metric({
-  label,
-  value,
-  unit,
-  note,
-}: {
-  label: string;
-  value: string;
-  unit: string;
-  note: string;
-}) {
-  return (
-    <section className="metric">
-      <p>{label}</p>
-      <strong>
-        {value} <span>{unit}</span>
-      </strong>
-      <small>{note}</small>
-    </section>
   );
 }
 createRoot(document.getElementById("root")!).render(

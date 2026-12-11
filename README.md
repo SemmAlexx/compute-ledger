@@ -1,12 +1,12 @@
-# CreditLens
+# Compute Ledger
 
-**Local product release 1.0** · [Watch the real product](https://semmalexx.github.io/creditlens/) · [Download release](https://github.com/SemmAlexx/creditlens/releases/tag/v1.0.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
+**Local product release 1.2** · [Watch the real product](https://semmalexx.github.io/compute-ledger/) · [Download release](https://github.com/SemmAlexx/compute-ledger/releases/tag/v1.2.0) · [User guide](docs/USER_GUIDE.md) · [Released scope](docs/RELEASE_SCOPE.md)
 
 The public walkthrough contains actual screens and a real local recording. Install the full application on your own machine with the prerequisite check, installer and launcher in the user guide.
 
 **An offline Snowflake compute evidence workbench.** Review warehouse credits, query attribution, incomplete telemetry and current auto-suspend settings without giving the application account credentials.
 
-![CreditLens overview using synthetic data](docs/screenshots/overview.png)
+![Compute Ledger overview using synthetic data](docs/screenshots/overview.png)
 
 Original portfolio reference application by [SemmAlexx](https://github.com/SemmAlexx). The screenshots show the running application and the included synthetic fixtures. This is a working local application; it has not been connected to a live Snowflake account or validated on client billing data.
 

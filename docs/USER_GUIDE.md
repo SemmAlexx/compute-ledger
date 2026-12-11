@@ -1,4 +1,4 @@
-# CreditLens 1.0 — user guide
+# Compute Ledger 1.0 — user guide
 
 An offline compute-evidence workbench that reconciles exported warehouse credits into attributed, idle and unknown amounts, with portable reports.
 

@@ -1,6 +1,6 @@
 {
   "slug": "creditlens",
-  "name": "CreditLens",
+  "name": "Compute Ledger",
   "tagline": "From metadata to a defensible conversation.",
   "summary": "An offline compute-evidence workbench that reconciles exported warehouse credits into attributed, idle and unknown amounts, with portable reports.",
   "stack": "React \u00b7 TypeScript \u00b7 FastAPI \u00b7 SQLite \u00b7 Decimal arithmetic",
@@ -42,5 +42,7 @@
   "boundary": "Offline warehouse-compute exports only; no live Snowflake account or billing/customer dataset has been qualified. Hypothetical currency/recovery values are assumptions, not verified savings or invoices.",
   "state": "Reports persist in the private .creditlens directory. Stop before copying the local SQLite state; use the actual HTML/JSON/CSV exports for portable review. Input exports may contain confidential metadata.",
   "access": "No sign-in or provider credential is required. Keep the single-user workbench on loopback.",
-  "version": "1.0.0"
+  "version": "1.2.0",
+  "previousName": "CreditLens",
+  "repositorySlug": "compute-ledger"
 }

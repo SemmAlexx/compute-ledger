@@ -71,9 +71,9 @@ def html_report(report, reduction="0.25"):
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
-<title>CreditLens · {e(report["label"])}</title>
+<title>Compute Ledger · {e(report["label"])}</title>
 <style>body{{font:16px/1.6 system-ui;color:#142b2a;background:#f5f7f5;max-width:1100px;margin:40px auto;padding:0 24px}}h1{{font-size:42px}}h2{{margin-top:40px}}.card{{background:white;padding:24px;border:1px solid #d7dfdc;border-radius:16px}}table{{width:100%;border-collapse:collapse}}th,td{{text-align:left;padding:12px;border-bottom:1px solid #d7dfdc}}.scroll{{overflow:auto}}code{{word-break:break-all;font-size:12px}}small{{color:#4c6462}}li{{margin:14px 0}}@media print{{body{{background:white;margin:0}}}}</style>
-<p>CreditLens / COMPUTE EVIDENCE REPORT</p><h1>{e(report["label"])}</h1>
+<p>Compute Ledger / COMPUTE EVIDENCE REPORT</p><h1>{e(report["label"])}</h1>
 <p>{e(report["window"]["start"])} → {e(report["window"]["end"])}</p>
 <div class="card"><strong>{e(totals["compute"])} compute credits</strong> · {e(totals["idle"])} settled idle · {e(totals["unknown"])} unknown split
 <p>Price assumption: {e(report["price"]["per_credit"])} {e(report["price"]["currency"])}/credit. Modeled compute value: {e(totals["modeled_compute_cost"])}. This is not an invoice.</p></div>

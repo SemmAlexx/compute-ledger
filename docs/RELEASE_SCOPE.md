@@ -1,4 +1,4 @@
-# CreditLens 1.0 — released scope
+# Compute Ledger 1.0 — released scope
 
 ## Delivered product
 
