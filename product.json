@@ -1,0 +1,46 @@
+{
+  "slug": "creditlens",
+  "name": "CreditLens",
+  "tagline": "From metadata to a defensible conversation.",
+  "summary": "An offline compute-evidence workbench that reconciles exported warehouse credits into attributed, idle and unknown amounts, with portable reports.",
+  "stack": "React \u00b7 TypeScript \u00b7 FastAPI \u00b7 SQLite \u00b7 Decimal arithmetic",
+  "localUrl": "http://127.0.0.1:8797",
+  "postgres": false,
+  "python": true,
+  "pythonApp": true,
+  "start": [
+    "scripts/serve.py"
+  ],
+  "screens": [
+    [
+      "docs/screenshots/overview.png",
+      "Compute reconciliation"
+    ],
+    [
+      "docs/screenshots/query-costs.png",
+      "Query evidence"
+    ],
+    [
+      "docs/screenshots/method.png",
+      "Method and fingerprints"
+    ],
+    [
+      "docs/screenshots/mobile.png",
+      "Mobile"
+    ]
+  ],
+  "video": "docs/walkthrough.webm",
+  "guide": "docs/DEMO.md",
+  "verification": "docs/VERIFICATION.md",
+  "checks": "26 Python checks and 14 Chromium workflows",
+  "flow": [
+    "Load the synthetic export or select the documented CSV files and manifest.",
+    "Reconcile settled attribution, settled idle and unknown compute exactly.",
+    "Inspect source references, query groups, current settings and hypothetical recovery controls.",
+    "Save/reopen the report and download standalone HTML, JSON or safe CSV."
+  ],
+  "boundary": "Offline warehouse-compute exports only; no live Snowflake account or billing/customer dataset has been qualified. Hypothetical currency/recovery values are assumptions, not verified savings or invoices.",
+  "state": "Reports persist in the private .creditlens directory. Stop before copying the local SQLite state; use the actual HTML/JSON/CSV exports for portable review. Input exports may contain confidential metadata.",
+  "access": "No sign-in or provider credential is required. Keep the single-user workbench on loopback.",
+  "version": "1.0.0"
+}
